@@ -1,0 +1,620 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Paper Studio · 论文工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#203933;font:15px/1.65 system-ui,sans-serif}header{background:#163c34;color:#fff}
+header div,main{max-width:1110px;margin:auto;padding:0 28px}header div,.bar,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header div{min-height:68px;padding-block:12px}strong{font: bold 23px Georgia}small,.muted{color:#64736e;font-size:13px}header small{color:#d7e2db}b.logo{border:1px solid #d4bc7e;color:#e4c68f;padding:1px 7px;font-family:Georgia}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d9dbd2;border-radius:6px;background:white;padding:8px 14px;max-width:100%}button{cursor:pointer;font-size:14px}button:hover{border-color:#769486;background:#edf2ea}button:disabled{opacity:.5;cursor:default}.push{margin-left:auto}.primary{background:#1b5346;color:white;border:none}.primary:hover{background:#30685a}header button{background:#eedbb0;border:none;color:#193d32}
+h1,h2{font-family:Georgia,"Noto Serif CJK SC",serif;line-height:1.45;overflow-wrap:anywhere}h1{font-size:clamp(23px,2.5vw,32px);margin:25px 0 10px}h2{font-size:21px;margin:0}progress{width:125px;accent-color:#976937;height:9px}nav{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;align-items:end;margin:26px 0 21px;border-bottom:5px solid #bdab89;box-shadow:0 6px 5px -5px #38241355}nav button{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,#0002,transparent 8%,#fff1 10%,transparent 13%),var(--c);color:#fff7db;border:0;border-radius:5px 5px 1px 1px;position:relative;height:62px;transition:height .18s}nav button:before,nav button:after{content:'';position:absolute;left:10%;right:10%;top:6px;border-top:1px solid #e6cc8f99}nav button:after{top:auto;bottom:6px}nav button:hover{background:var(--c);filter:brightness(1.15)}nav button[aria-current=true]{height:81px;outline:2px solid var(--c);outline-offset:2px}nav span{font:16px Georgia;color:#ebcd8f}
+article{background:#fffefa;border:1px solid #dfdfd4;border-radius:10px;overflow:hidden;margin:16px 0 36px;box-shadow:0 5px 18px #503b1710}.bar{padding:16px 22px;border-bottom:1px solid #e5e4dd}.pad{padding:22px;min-width:0}.split{display:grid;grid-template-columns:245px minmax(0,1fr)}aside{background:#f1f1e9;padding:16px 10px}aside button{width:100%;text-align:left;background:transparent;border:0;padding:11px;overflow-wrap:anywhere}aside button.active{background:#dbe7dc;color:#184937;font-weight:bold}input,textarea{width:100%;padding:10px 12px}textarea{min-height:310px;line-height:2;resize:vertical;margin-top:12px}label{display:block;margin-bottom:14px}.row input{flex:1;min-width:90px}.item{padding:10px 0;border-bottom:1px solid #e3e2da;overflow-wrap:anywhere}.item button{text-align:left}#notice{color:#ffdea4}#notice:empty{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:0 0 28px}.bar small{font:14px Georgia;color:#946929}
+@media(max-width:720px){header div,main{padding-inline:14px}.split{display:block}aside{display:flex;overflow:auto;padding:8px}aside button{width:auto;white-space:nowrap}nav{gap:4px;margin-top:20px}nav button{padding:0;gap:1px;flex-direction:column;font-size:13px;height:66px}nav span{font-size:13px}.pad,.bar{padding:13px}.bar{gap:8px}input,textarea{font-size:16px}header small{font-size:12px}header div{gap:7px}header small:first-of-type{display:none}header button{padding:7px}progress{width:100%}.row{gap:7px}strong{font-size:19px}}
+
+.proof{background:white;max-width:790px;padding:6%;margin:20px auto;border:1px solid #deded8;color:#161916;font:16px/1.9 "Noto Serif CJK SC","Songti SC",serif;overflow-wrap:anywhere}
+.proof h1{text-align:center;font-size:24px;margin:0 0 1.5em}
+.proof h2{font-size:20px;break-after:avoid;margin:1.1em 0 .5em}
+.proof p{margin:.35em 0;white-space:pre-wrap}
+.proof .body{text-indent:2em}
+.proof sup{line-height:0;font-size:.72em}
+.proof table{border-collapse:collapse;border-block:2px solid;width:100%;table-layout:fixed;margin:1em 0}
+.proof td,.proof th{padding:6px;text-align:left}
+.proof th{border-bottom:1px solid}
+.proof tr{break-inside:avoid}
+details{margin:18px 0;padding:12px;background:#f1f3ec;border-radius:6px}
+summary{cursor:pointer}details textarea{min-height:120px}
+#history button,.actions button,.item button{margin:4px 5px 4px 0}
+.actions button:first-child{background:#1b5346;color:#fff}
+#notice{overflow-wrap:anywhere}#notice:not(:empty){max-width:100%}
+@page{size:A4;margin:25mm}
+@media print{
+body{background:white}body>header,main>*:not(article),article>.bar,.pad>*:not(.proof){display:none!important}
+main,article,.pad,.proof{padding:0;margin:0;max-width:none;overflow:visible;border:0;box-shadow:none}
+.proof{font-size:12pt;line-height:1.65}
+}
+.assist{background:#eef3ec;border:1px solid #d8e2d6;border-radius:10px;padding:16px;margin-bottom:18px;overflow-wrap:anywhere}
+.assist p{margin:6px 0 12px}.assist a{color:#195545}.assist .actions{margin-top:8px}.assist select{min-width:0;max-width:100%}
+#hits{max-height:360px;overflow:auto}#anon{min-height:170px}
+#polish input[type=checkbox]{width:auto;accent-color:#285245}#polish .row{margin:8px 0}#polish select{min-width:0}#polish{overflow-wrap:anywhere}#polStatus{font-size:14px;margin:8px 0;color:#62471b}.diffs{max-height:420px;overflow:auto}.orig,.rewrite{padding:9px 12px;background:#f9eee7;border-left:3px solid #b67558;margin-top:5px;white-space:pre-wrap}.rewrite{background:#e5f2e9;border-color:#328057}.orig:before{content:"原文　";font-weight:bold}.rewrite:before{content:"建议　";font-weight:bold}
+</style>
+<header><div><b class="logo">P</b><strong>Paper Studio</strong><small>论文工坊</small><small class="push" id="status"></small><button id="save">保存稿件</button><small id="notice" role="alert"></small></div></header>
+<main><h1></h1><div class="row muted" id="stats"></div><nav aria-label="写作阶段"></nav><article></article><footer class="muted">DeepSeek Harness　/　Paper Studio 1.4　 ·　引用格式 [@key]　 ·　字符数不含空白与引用标记</footer></main>
+<script>
+/*MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.*/
+!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";_e.deflate=xt,_e.deflateSync=zt,_e.inflate=St,_e.inflateSync=At,_e.gzip=Tt,_e.compress=Tt,_e.gzipSync=It,_e.compressSync=It,_e.gunzip=Ft,_e.gunzipSync=qt,_e.zlib=jt,_e.zlibSync=Gt,_e.unzlib=Bt,_e.unzlibSync=Ht,_e.gzip=Tt,_e.compress=Tt,_e.decompress=Vt,_e.decompressSync=Yt,_e.strToU8=tn,_e.strFromU8=nn,_e.zip=mn,_e.zipSync=bn,_e.unzip=Sn,_e.unzipSync=An;var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,t,r,n=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads"),t=e.Worker,r=e.isMarkedAsUntransferable}catch(e){}_f.default=t?function(e,o,s,a){var u=!1,i=new t(e+n,{eval:!0}).on("error",function(e){return a(e,null)}).on("message",function(e){return a(null,e)}).on("exit",function(e){e&&!u&&a(Error("exited with code "+e),null)});return i.postMessage(s),i.postMessage=function(e,n){r&&n&&(n=n.filter(function(e){return!r(e)})),t.prototype.postMessage.call(i,e,n)},i.terminate=function(){return u=!0,t.prototype.terminate.call(i)},i}:function(e,t,r,n){setImmediate(function(){return n(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)});var o=function(){};return{terminate:o,postMessage:o}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a){var n=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return n.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],a(s,null)}else a(null,r)},n.postMessage(s),n};return _f})({}),n=Uint8Array,r=Uint16Array,e=Int32Array,i=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var i=new r(31),o=0;o<31;++o)i[o]=n+=1<<t[o-1];var s=new e(i[30]);for(o=1;o<30;++o)for(var a=i[o];a<i[o+1];++a)s[a]=a-i[o]<<5|o;return{b:i,r:s}},u=a(i,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var c=a(o,0),l=c.b,p=c.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,e){for(var i=t.length,o=0,s=new r(n);o<i;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(e){a=new r(1<<n);var h=15-n;for(o=0;o<i;++o)if(t[o])for(var f=o<<4|t[o],c=n-t[o],l=u[t[o]-1]++<<c,p=l|(1<<c)-1;l<=p;++l)a[v[l]>>h]=f}else for(a=new r(i),o=0;o<i;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var e=n/8|0;return(t[e]|t[e+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},D=function(t){return(t+7)/8|0},C=function(t,r,e){return(null==r||r<0)&&(r=0),(null==e||e>t.length)&&(e=t.length),new n(t.subarray(r,e))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,InvalidExtraField:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14,CommentTooLong:15};var T=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","invalid extra field","date not in range 1980-2099","filename too long","stream finishing","invalid zip data","comment too long"],I=function(t,n,r){var e=Error(n||T[t]);if(e.code=t,Error.captureStackTrace&&Error.captureStackTrace(e,I),!r)throw e;return e},U=function(t,r,e,a){var u=t.length,f=a?a.length:0,c=8*u,p=!e,v=r.i,d=p||2!=v,g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,T=r.m,U=r.n;if(!u||g&&!w)return p?new n(0):e.subarray(0,r.b||0);p&&(e=new n(3*u));var O=function(t){var r=e.length;if(t>r){var i=new n(Math.max(2*r,t));i.set(e),e=i}};do{if(!w){g=S(t,m,1);var F=S(t,m+1,3);if(m+=3,!F){var q=t[(V=D(m)+4)-4]|t[V-3]<<8,E=V+q;if(E>u){v&&I(0);break}d&&O(b+q),e.set(t.subarray(V,Math.min(E,V+e.length-b)),b),r.b=b+=q,r.p=m=8*E,r.f=g;continue}if(1==F)w=x,z=k,T=9,U=5;else if(2==F){var Z=S(t,m,31)+257,j=S(t,m+10,15)+4,G=Z+S(t,m+5,31)+1;m+=14;for(var $=new n(G),L=new n(19),B=0;B<j;++B)L[s[B]]=S(t,m+3*B,7);m+=3*j;var H=M(L),N=(1<<H)-1,P=y(L,H,1);for(B=0;B<G;){var V,Y=P[S(t,m,N)];if(m+=15&Y,(V=Y>>4)<16)$[B++]=V;else{var J=0,K=0;for(16==V?(K=3+S(t,m,3),m+=2,J=$[B-1]):17==V?(K=3+S(t,m,7),m+=3):18==V&&(K=11+S(t,m,127),m+=7);K--;)$[B++]=J}}var Q=$.subarray(0,Z),R=$.subarray(Z);T=M(Q),U=M(R),w=y(Q,T,1),z=y(R,U,1)}else I(1);if(m>c){v&&I(0);break}}d&&O(b+131072);for(var W=(1<<T)-1,X=(1<<U)-1,_=m;;_=m){var tt=(J=w[A(t,m)&W])>>4;if((m+=15&J)>c){v&&I(0);break}if(J||I(2),tt<256)e[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(it=i[B=tt-257]))-1)+h[B],m+=it);var rt=z[A(t,m)&X],et=rt>>4;if(rt||I(3),m+=15&rt,R=l[et],et>3){var it=o[et];R+=A(t,m)&(1<<it)-1,m+=it}if(m>c){v&&I(0);break}d&&O(b+131072);var ot=b+nt;if(b<R){var st=f-R,at=Math.min(R,ot);for(st+b<0&&I(3);b<at;++b)e[b]=a[st+b]}for(;b<ot;++b)e[b]=e[b-R]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=T,r.d=z,r.n=U)}while(!g&&(d||b<e.length));return b!=e.length&&p?C(e,0,b):e.subarray(0,b)},O=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8},F=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8,t[e+2]|=r>>16},q=function(t,e){for(var i=[],o=0;o<t.length;++o)t[o]&&i.push({s:o,f:t[o]});var s=i.length,a=i.slice();if(s<=1){var u=s&&i[0].s,h=new n(u+1);return h[u]=1,{t:h,l:1}}i.sort(function(t,n){return t.f-n.f}),i.push({s:-1,f:25001});var f=i[0],c=i[1],l=0,p=1,v=2;for(i[0]={s:-1,f:f.f+c.f,l:f,r:c};p!=s-1;)f=i[i[l].f<i[v].f?l++:v++],c=i[l!=p&&i[l].f<i[v].f?l++:v++],i[p++]={s:-1,f:f.f+c.f,l:f,r:c};var d=a[0].s;for(o=1;o<s;++o)a[o].s>d&&(d=a[o].s);var g=new r(d+1),y=E(i[p-1],g,0);if(y>e){o=0;var m=0,b=y-e,w=1<<b;for(a.sort(function(t,n){return g[n.s]-g[t.s]||t.f-n.f});o<s;++o){var x=a[o].s;if(!(g[x]>e))break;m+=w-(1<<y-g[x]),g[x]=e}for(m>>=b;m>0;){var z=a[o].s;g[z]<e?m-=1<<e-g[z]++-1:++o}for(;o>=0&&m;--o){var k=a[o].s;g[k]==e&&(--g[k],++m)}y=e}return{t:new n(g),l:y}},E=function(t,n,r){return-1==t.s?Math.max(E(t.l,n,r+1),E(t.r,n,r+1)):n[t.s]=r},Z=function(t){for(var n=t.length;n&&!t[--n];);for(var e=new r(++n),i=0,o=t[0],s=1,a=function(t){e[i++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:e.subarray(0,i),n:n}},j=function(t,n){for(var r=0,e=0;e<n.length;++e)r+=t[e]*n[e];return r},G=function(t,n,r){var e=r.length,i=D(n+2);t[i]=e,t[i+1]=e>>8,t[i+2]=255^t[i],t[i+3]=255^t[i+1];for(var o=0;o<e;++o)t[i+o+4]=r[o];return 8*(i+4+e)},$=function(t,n,e,a,u,h,f,c,l,p,v){O(n,v++,e),++u[256];for(var d=q(u,15),g=d.t,x=d.l,k=q(h,15),M=k.t,S=k.l,A=Z(g),D=A.c,C=A.n,T=Z(M),I=T.c,U=T.n,E=new r(19),$=0;$<D.length;++$)++E[31&D[$]];for($=0;$<I.length;++$)++E[31&I[$]];for(var L=q(E,7),B=L.t,H=L.l,N=19;N>4&&!B[s[N-1]];--N);var P,V,Y,J,K=p+5<<3,Q=j(u,m)+j(h,b)+f,R=j(u,g)+j(h,M)+f+14+3*N+j(E,B)+2*E[16]+3*E[17]+7*E[18];if(l>=0&&K<=Q&&K<=R)return G(n,v,t.subarray(l,l+p));if(O(n,v,1+(R<Q)),v+=2,R<Q){P=y(g,x,0),V=g,Y=y(M,S,0),J=M;var W=y(B,H,0);for(O(n,v,C-257),O(n,v+5,U-1),O(n,v+10,N-4),v+=14,$=0;$<N;++$)O(n,v+3*$,B[s[$]]);v+=3*N;for(var X=[D,I],_=0;_<2;++_){var tt=X[_];for($=0;$<tt.length;++$)O(n,v,W[rt=31&tt[$]]),v+=B[rt],rt>15&&(O(n,v,tt[$]>>5&127),v+=tt[$]>>12)}}else P=w,V=m,Y=z,J=b;for($=0;$<c;++$){var nt=a[$];if(nt>255){var rt;F(n,v,P[257+(rt=nt>>18&31)]),v+=V[rt+257],rt>7&&(O(n,v,nt>>23&31),v+=i[rt]);var et=31&nt;F(n,v,Y[et]),v+=J[et],et>3&&(F(n,v,nt>>5&8191),v+=o[et])}else F(n,v,P[nt]),v+=V[nt]}return F(n,v,P[256]),v+V[256]},L=new e([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),B=new n(0),H=function(t,s,a,u,h,c){var l=null==c.z?t.length:c.z,v=new n(u+l+5*(1+Math.ceil(l/7e3))+h),d=v.subarray(u,v.length-h),g=c.l,y=7&(c.r||0),m=c.w||0;if(s){y&&(d[0]=c.r>>3);for(var b=L[s-1],w=b>>13,x=8191&b,z=(1<<a)-1,k=c.p||new r(32768),M=c.h||new r(z+1),S=Math.ceil(a/3),A=2*S,T=function(n){return(t[n]^t[n+1]<<S^t[n+2]<<A)&z},I=new e(25e3),U=new r(288),O=new r(32),F=0,q=0,E=c.i||0,Z=0,j=m;E+2<l;++E){var B=T(E),H=32767&E,N=M[B];if(k[H]=N,M[B]=H,m<=E){var P=l-E;if((F>7e3||Z>24576)&&(P>423||!g)){y=$(t,d,0,I,U,O,q,Z,j,E-j,y),Z=F=q=0,j=E;for(var V=0;V<286;++V)U[V]=0;for(V=0;V<30;++V)O[V]=0}var Y=2,J=0,K=x,Q=H-N&32767;if(P>2&&B==T(E-Q))for(var R=Math.min(w,P)-1,W=Math.min(32767,E),X=Math.min(258,P);Q<=W&&--K&&H!=N;){if(t[E+Y]==t[E+Y-Q]){for(var _=0;_<X&&t[E+_]==t[E+_-Q];++_);if(_>Y){if(Y=_,J=Q,_>R)break;var tt=Math.min(Q,_-2),nt=0;for(V=0;V<tt;++V){var rt=E-Q+V&32767,et=rt-k[rt]&32767;et>nt&&(nt=et,N=rt)}}}Q+=(H=N)-(N=k[H])&32767}if(J){I[Z++]=268435456|f[Y]<<18|p[J];var it=31&f[Y],ot=31&p[J];q+=i[it]+o[ot],++U[257+it],++O[ot],m=E+Y,++F}else I[Z++]=t[E],++U[t[E]]}}for(E=Math.max(E,m);E<l;++E)I[Z++]=t[E],++U[t[E]];y=$(t,d,g,I,U,O,q,Z,j,E-j,y),g||(c.r=7&y|d[y/8|0]<<3,y-=7,c.h=M,c.p=k,c.i=E)}else{var st=Math.max(l,m+g);for(E=m;E<st;E+=65535){var at=E+65535;at>=l&&(d[y/8|0]=g,at=l),y=G(d,y+1,t.subarray(E,at))}c.i=l}return C(v,0,u+D(y)+h)},N=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,e=9;--e;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),P=function(){var t=-1;return{p:function(n){for(var r=t,e=0;e<n.length;++e)r=N[255&r^n[e]]^r>>>8;t=r},d:function(){return~t}}},V=function(){var t=1,n=0;return{p:function(r){for(var e=t,i=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)i+=e+=r[s];e=(65535&e)+15*(e>>16),i=(65535&i)+15*(i>>16)}t=e,n=i},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},Y=function(t,r,e,i,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return H(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,e,i,o)},J=function(t,n){var r={};for(var e in t)r[e]=t[e];for(var e in n)r[e]=n[e];return r},K=function(t,n,r){for(var e=t(),i=""+t,o=i.slice(i.indexOf("[")+1,i.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<e.length;++s){var a=e[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var c in n+=h,a.prototype)n+=";"+u+".prototype."+c+"="+a.prototype[c];else n+=h}else r[u]=a}return n},Q=[],R=function(n,r,e,i,o){if(!Q[i]){for(var s="",a={},u=0;u<n.length;++u)s=K(n[u],s,a);Q[i]={c:s,e:a}}var h=J({},Q[i].e);return(0,t.default)(Q[i].c+";$x$="+e+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];"+r+"}",i,h,o)},W=function(){return[n,r,e,i,o,s,h,l,x,k,v,T,y,M,S,A,D,C,I,U,At,et,it]},X=function(){return[n,r,e,i,o,s,f,p,w,m,z,b,v,L,B,y,O,F,q,E,Z,j,G,$,D,C,H,Y,zt,et]},_=function(){return[lt,dt,ft,P,N]},tt=function(){return[pt,vt]},nt=function(){return[gt,ft,V]},rt=function(){return[yt]},et=function(t){return postMessage(t,[t.buffer])},it=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},ot=function(t,n,r,e,i,o){var s=R(r,"onmessage=$x$",e,i,function(t,n){s.terminate(),o(t,n)});return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},st=function(t,n,r,e,i,o,s){var a=0,u=R(t,"var s;onmessage=function(e){var m=e.data;Array.isArray(m)?m[0]?(s.push(m[0],m[1]),postMessage([m[0].length])):s.flush(m[1]):(s=$x$(m)).ondata=function(d,f){postMessage([d,f],[d.buffer])}}",e,i,function(t,r){n.ondata||I(5),t?(u.terminate(),n.ondata(t,null,null)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0]),3!=a||n.queuedSize||u.terminate()):(r[1]&&(a|=2),n.ondata(t,r[0],r[1])):s(r)});u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,null),n.queuedSize+=t.length,r&&(a|=1),u.postMessage([t,r],"[object ArrayBuffer]"==Object.prototype.toString.call(t.buffer)?[t.buffer]:[])},n.terminate=function(){u.terminate()},o&&(n.flush=function(t){u.postMessage([0,t])})},at=function(t,n){return t[n]|t[n+1]<<8},ut=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},ht=function(t,n){return ut(t,n)+4294967296*ut(t,n+4)},ft=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},ct=function(t,n,r){for(;r;++n)r-=t[n]=r%256,r/=256},lt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&ft(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var e=0;e<=r.length;++e)t[e+10]=r.charCodeAt(e)}},pt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var e=(n>>3&1)+(n>>4&1);e>0;e-=!t[r++]);return r+(2&n)},vt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},dt=function(t){return 10+(t.filename?t.filename.length+1:0)},gt=function(t,n){var r=n.level,e=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=e<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var i=V();i.p(n.dictionary),ft(t,2,i.d())}},yt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function mt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var bt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,z:0},this.b=new n(98304),this.o.dictionary){var e=this.o.dictionary.subarray(-32768);this.b.set(e),this.s.z=this.s.w=e.length}}return t.prototype.p=function(t,n){this.ondata(Y(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var e=t.length+this.s.z;if(e>this.b.length){if(e>2*this.b.length-32768){var i=new n(-32768&e);i.set(this.b.subarray(0,this.s.z)),this.b=i}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2),r&&(this.s=this.o={l:1},this.b=B)},t.prototype.flush=function(t){if(this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2,t){var r=new n(6);r[0]=this.s.r>>3;var e=G(r,1+(7&this.s.r),B);this.s.r=0,this.ondata(r.subarray(0,e>>3),!1)}},t}();_e.Deflate=bt;var wt=function(){return function(t,n){st([X,function(){return[bt]}],this,mt.call(this,t,n),function(t){return new bt(t)},6,1)}}();function xt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),ot(t,n,[X],function(t){return et(zt(t.data[0],t.data[1]))},0,r)}function zt(t,n){return Y(t,n||{},0,0)}_e.AsyncDeflate=wt;var kt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var e=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:e?e.length:0},this.o=new n(32768),this.p=new n(0),e&&this.o.set(e)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var r=this.s.b,e=U(this.p,this.s,this.o);if(this.ondata(C(e,r,this.s.b),this.d),this.o=new n(e.buffer,e.byteOffset),this.s.b>262144){var i=this.o.subarray(this.s.b-32768,this.s.b);this.o.length>1048575&&(this.o=new n(524288)),this.o.set(i),this.s.b=32768}this.p=C(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=kt;var Mt=function(){return function(t,n){st([W,function(){return[kt]}],this,mt.call(this,t,n),function(t){return new kt(t)},7,0)}}();function St(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),ot(t,n,[W],function(t){return et(At(t.data[0],it(t.data[1])))},1,r)}function At(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=Mt;var Dt=function(){function t(t,n){this.c=P(),this.l=0,this.v=1,bt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,bt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=Y(t,this.o,this.v&&dt(this.o),n&&8,this.s);this.v&&(lt(r,this.o),this.v=0),n&&(ft(r,r.length-8,this.c.d()),ft(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(t){bt.prototype.flush.call(this,t)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){st([X,_,function(){return[bt,Dt]}],this,mt.call(this,t,n),function(t){return new Dt(t)},8,1)}}();function Tt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),ot(t,n,[X,_,function(){return[It]}],function(t){return et(It(t.data[0],t.data[1]))},2,r)}function It(t,n){n||(n={});var r=P(),e=t.length;r.p(t);var i=Y(t,n,dt(n),8),o=i.length;return lt(i,n),ft(i,o-8,r.d()),ft(i,o-4,e),i}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct;var Ut=function(){function t(t,n){this.v=1,this.r=0,kt.call(this,t,n)}return t.prototype.push=function(t,r){for(;;){if(kt.prototype.e.call(this,t),this.r+=t.length,this.v){var e=this.p.subarray(this.v-1),i=e.length>3?pt(e):4;if(i>e.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-e.length);this.p=e.subarray(i),this.v=0}if(kt.prototype.c.call(this,0),!this.s.f||this.s.l)break;this.v=D(this.s.p)+9,this.s={i:0},this.o=new n(0),t=new n(0)}r&&kt.prototype.c.call(this,r)},t}();_e.Gunzip=Ut;var Ot=function(){return function(t,n){var r=this;st([W,tt,function(){return[kt,Ut]}],this,mt.call(this,t,n),function(t){var n=new Ut(t);return n.onmember=function(t){return postMessage(t)},n},9,0,function(t){return r.onmember&&r.onmember(t)})}}();function Ft(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),ot(t,n,[W,tt,function(){return[qt]}],function(t){return et(qt(t.data[0],t.data[1]))},3,r)}function qt(t,r){var e=pt(t),i=t.length-e-8,o=vt(t);return(i<0||o>1032*i)&&I(6,"invalid gzip data"),U(t.subarray(e,-8),{i:2},r&&r.out||new n(o),r&&r.dictionary)}_e.AsyncGunzip=Ot;var Et=function(){function t(t,n){this.c=V(),this.v=1,bt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),bt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=Y(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(gt(r,this.o),this.v=0),n&&ft(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(t){bt.prototype.flush.call(this,t)},t}();_e.Zlib=Et;var Zt=function(){return function(t,n){st([X,nt,function(){return[bt,Et]}],this,mt.call(this,t,n),function(t){return new Et(t)},10,1)}}();function jt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),ot(t,n,[X,nt,function(){return[Gt]}],function(t){return et(Gt(t.data[0],t.data[1]))},4,r)}function Gt(t,n){n||(n={});var r=V();r.p(t);var e=Y(t,n,n.dictionary?6:2,4);return gt(e,n),ft(e,e.length-4,r.d()),e}_e.AsyncZlib=Zt;var $t=function(){function t(t,n){kt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(kt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(yt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),kt.prototype.c.call(this,n)},t}();_e.Unzlib=$t;var Lt=function(){return function(t,n){st([W,rt,function(){return[kt,$t]}],this,mt.call(this,t,n),function(t){return new $t(t)},11,0)}}();function Bt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),ot(t,n,[W,rt,function(){return[Ht]}],function(t){return et(Ht(t.data[0],it(t.data[1])))},5,r)}function Ht(t,n){return U(t.subarray(yt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=Lt;var Nt=function(){function t(t,n){this.o=mt.call(this,t,n)||{},this.G=Ut,this.I=kt,this.Z=$t}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length),this.p=e}else this.p=t;(this.p.length>2||r)&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Nt;var Pt=function(){function t(t,n){Nt.call(this,t,n),this.queuedSize=0,this.G=Ot,this.I=Mt,this.Z=Lt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,e){t.ondata(n,r,e)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Nt.prototype.push.call(this,t,n)},t}();function Vt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Ft(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?St(t,n,r):Bt(t,n,r)}function Yt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n):Ht(t,n)}_e.AsyncDecompress=Pt;var Jt=function(t,r,e,i){for(var o in t){var s=t[o],a=r+o,u=i;Array.isArray(s)&&(u=J(i,s[1]),s=s[0]),ArrayBuffer.isView(s)?e[a]=[s,u]:(e[a+="/"]=[new n(0),u],Jt(s,a,e,i))}},Kt="undefined"!=typeof TextEncoder&&new TextEncoder,Qt="undefined"!=typeof TextDecoder&&new TextDecoder,Rt=0;try{Qt.decode(B,{stream:!0}),Rt=1}catch(t){}var Wt=function(t){for(var n="",r=0;;){var e=t[r++],i=(e>127)+(e>223)+(e>239);if(r+i>t.length)return{s:n,r:C(t,r-1)};i?3==i?(e=((15&e)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|e>>10,56320|1023&e)):n+=String.fromCharCode(1&i?(31&e)<<6|63&t[r++]:(15&e)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(e)}},Xt=function(){function t(t){this.ondata=t,Rt?this.t=new TextDecoder:this.p=B}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length);var i=Wt(e),o=i.s,s=i.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=Xt;var _t=function(){function t(t){this.ondata=t,this.p=""}return t.prototype.push=function(t,n){if(this.ondata||I(5),this.d&&I(4),(t=this.p+t)&&!n){var r=t.length-(55296==(64512&t.charCodeAt(t.length-1)));this.p=t.slice(r),t=t.slice(0,r)}this.ondata(tn(t),this.d=n||!1)},t}();function tn(t,r){if(r){for(var e=new n(t.length),i=0;i<t.length;++i)e[i]=t.charCodeAt(i);return e}if(Kt)return Kt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(i=0;i<o;++i){if(a+5>s.length){var h=new n(a+8+(o-i<<1));h.set(s),s=h}var f=t.charCodeAt(i);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+((1023&f)<<10)|1023&t.charCodeAt(++i))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return C(s,0,a)}function nn(t,n){if(n){for(var r="",e=0;e<t.length;e+=16384)r+=String.fromCharCode.apply(null,t.subarray(e,e+16384));return r}if(Qt)return Qt.decode(t);var i=Wt(t),o=i.s;return(r=i.r).length&&I(8),o}_e.EncodeUTF8=_t;var rn=function(t){return 1==t?3:t<6?2:9==t?1:0},en=function(t,n){return n+30+at(t,n+26)+at(t,n+28)},on=function(t,n,r){return n?nn(t):r?r(t):nn(t,!0)},sn=function(t){return new Date(1980+(t>>25),(t>>21&15)-1,t>>16&31,t>>11&31,t>>5&63,(31&t)<<1)},an=function(t,n,r){var e=at(t,n+28),i=at(t,n+30),o=on(t.subarray(n+46,n+46+e),2048&at(t,n+8),r),s=n+46+e,a=un(t,s,i,ut(t,n+20),ut(t,n+24),ut(t,n+42)),u=a[0],h=a[1],f=a[2];return[at(t,n+10),sn(ut(t,n+12)),u,h,o,s+i+at(t,n+32),ut(t,n+38),f]},un=function(t,n,r,e,i,o){var s=4294967295==e,a=4294967295==i,u=4294967295==o,h=n+r;if(s+a+u)for(;n+4<h;n+=4+at(t,n+2))if(1==at(t,n))return[s?ht(t,n+4+8*a):e,a?ht(t,n+4):i,u?ht(t,n+4+8*(a+s)):o,1];return[e,i,o,0]},hn=function(t){var n=0;if(t)for(var r in t)n+=t[r].length+4;return n>65535&&I(9),n},fn=function(t,n,r){return Math.max(t,n,r)>4294967295?r<0?20:28:0},cn=function(t,r,e,i,o,s,a,u){var h=i.length,f=u&&u.length,c=e.extra,l=e.size;c&&c[1]&&I(9),ft(t,r,a>=0?33639248:67324752),r+=4,a>=0&&(t[r++]=20,t[r++]=e.os),t[r]=20,r+=2,t[r++]=e.flag<<1|(s<0&&8),t[r++]=o&&8,t[r++]=e.compression,t[r++]=e.compression>>8;var p=new Date(null==e.mtime?Date.now():e.mtime),v=p.getFullYear()-1980;if((v<0||v>119)&&I(10),ft(t,r,v<<25|p.getMonth()+1<<21|p.getDate()<<16|p.getHours()<<11|p.getMinutes()<<5|p.getSeconds()>>1),r+=4,s>=0){var d=fn(l,s,a);if(d){var g=new n(d-4);c=J(c||{},{1:g}),ct(g,0,l),ct(g,8,s),a>=0&&(ct(g,16,a),a=4294967295),l=s=4294967295}ft(t,r,e.crc),ft(t,r+4,s),ft(t,r+8,l)}for(var y in ft(t,r+12,h),ft(t,r+14,hn(c)),r+=16,a>=0&&(ft(t,r,f),ft(t,r+6,e.attrs),ft(t,r+10,a),r+=14),t.set(i,r),r+=h,c){var m=c[y],b=m.length;ft(t,r,+y),ft(t,r+2,b),t.set(m,r+4),r+=4+b}return f&&(t.set(u,r),r+=f),r},ln=function(t,n){return t>65535||n>4294967295?98:22},pn=function(t,n,r,e,i,o){(e>65535||o>4294967295)&&(ft(t,n,101075792),t[n+4]=44,t[n+12]=t[n+14]=45,ct(t,n+24,e),ct(t,n+32,e),ct(t,n+40,i),ct(t,n+48,o),ft(t,n+56,117853008),ct(t,n+64,n+r),t[n+72]=1,e=65535,i=o=4294967295,n+=76),ft(t,n,101010256),ft(t,n+8,e),ft(t,n+10,e),ft(t,n+12,i),ft(t,n+16,o)},vn=function(){function t(t){this.filename=t,this.c=P(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=vn;var dn=function(){function t(t,n){var r=this;n||(n={}),vn.call(this,t),this.d=new bt(n,function(t,n){r.ondata(null,t,n)}),this.compression=8,this.flag=rn(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,null)}},t.prototype.push=function(t,n){vn.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=dn;var gn=function(){function t(t,n){var r=this;n||(n={}),vn.call(this,t),this.d=new wt(n,function(t,n,e){r.ondata(t,n,e)}),this.compression=8,this.flag=rn(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){vn.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=gn;var yn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;this.ondata||I(5);try{2&this.d&&I(4+8*(1&this.d));var e=tn(t.filename),i=e.length,o=t.comment,s=o&&tn(o),a=s?s.length:0,u=i!=t.filename.length||s&&o.length!=a,h=i+hn(t.extra)+30;i>65535&&I(11),a>65535&&I(15);var f=new n(h);cn(f,0,t,e,u,-1,-1);var c=[f],l=function(){for(var t=0,n=c;t<n.length;t++)r.ondata(null,n[t],!1);c=[]},p=this.d;this.d=0;var v=this.u.length,d=J(t,{f:e,u:u,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(l(),p){var t=r.u[v+1];t?Mn(t.r):r.d=1}p=1}}),g=0;t.ondata=function(e,i,o){if(e)r.ondata(e,i,o),r.terminate();else if(g+=i.length,c.push(i),o){var s=Math.max(g,t.size)>4294967295,a=new n(s?24:16);ft(a,0,134695760),ft(a,4,t.crc),ct(a,8,g),ct(a,s?16:12,t.size),c.push(a),d.c=g,d.b=h+g+a.length,d.crc=t.crc,d.size=t.size,p&&d.r(),p=1}else p&&l()},this.u.push(d)}catch(t){this.ondata(t,null,null)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,null):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,e=0,i=0,o=0,s=this.u;o<s.length;o++)e+=46+(f=s[o]).f.length+hn(f.extra)+fn(f.size,f.c,i)+(f.o?f.o.length:0),i+=f.b;for(var a=new n(e+ln(this.u.length,i)),u=0,h=this.u;u<h.length;u++){var f;t=cn(a,t,f=h[u],f.f,f.u,f.c,r,f.o),r+=f.b}pn(a,t,i,this.u.length,e,r),this.ondata(null,a,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function mn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i=Object.create(null);Jt(t,"",i,r);var o=Object.keys(i),s=o.length,a=0,u=0,h=s,f=Array(s),c=[],l=function(){for(var t=0;t<c.length;++t)c[t]()},p=function(t,n){Mn(function(){e(t,n)})};Mn(function(){p=e});var v=function(){for(var t=new n(u+ln(h,a)),r=a,e=u-a,i=0;i<h;++i){var o=f[i];try{t.set(o.c,cn(t,o.o,o,o.f,o.u,o.c.length,-1)),a=cn(t,a,o,o.f,o.u,o.c.length,o.o,o.m)}catch(t){return p(t,null)}}pn(t,a,0,f.length,e,r),p(null,t)};s||v();for(var d,g=function(t){var n=o[t],r=i[n],e=r[0],g=r[1],y=P(),m=e.length;y.p(e);var b,w=tn(n),x=w.length,z=g.comment,k=z&&tn(z),M=k?k.length:0,S=0==g.level?0:8,A=function(r,e){if(r)t=h,l(),p(r,null);else{var i=e.length;f[t]=J(g,{size:m,crc:y.d(),c:e,f:w,m:k,u:x!=n.length||k&&z.length!=M,o:a,compression:S});var o=30+x+b+fn(m,i,-1)+i;u+=o+46+x+b+fn(m,i,a)+M,a+=o,--s||v()}};try{b=hn(g.extra),x>65535&&I(11),M>65535&&I(15),S?m<16e4?Mn(function(){try{A(null,zt(e,g))}catch(t){A(t,null)}}):c.push(xt(e,g,A)):A(null,e)}catch(t){A(t,null)}d=t},y=0;y<h;++y)g(y),y=d;return l}function bn(t,r){r||(r={});var e=Object.create(null),i=[];Jt(t,"",e,r);var o=0,s=0;for(var a in e){var u=e[a],h=u[0],f=u[1],c=0==f.level?0:8,l=(S=tn(a)).length,p=f.comment,v=p&&tn(p),d=v?v.length:0,g=hn(f.extra);l>65535&&I(11),d>65535&&I(15);var y=c?zt(h,f):h,m=y.length,b=P();b.p(h),i.push(J(f,{size:h.length,crc:b.d(),c:y,f:S,m:v,u:l!=a.length||v&&p.length!=d,o:o,compression:c}));var w=30+l+g+fn(h.length,m,-1)+m;s+=w+46+l+g+fn(h.length,m,o)+d,o+=w}for(var x=new n(s+ln(i.length,o)),z=o,k=s-o,M=0;M<i.length;++M){var S;x.set((S=i[M]).c,cn(x,S.o,S,S.f,S.u,S.c.length,-1)),o=cn(x,o,S,S.f,S.u,S.c.length,S.o,S.m)}return pn(x,o,0,i.length,k,z),x}_e.Zip=yn;var wn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=wn;var xn=function(){function t(){var t=this;this.i=new kt(function(n,r){t.ondata(null,n,r)})}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,null)}},t.compression=8,t}();_e.UnzipInflate=xn;var zn=function(){function t(t,n){var r=this;n<32e4?this.i=new kt(function(t,n){r.ondata(null,t,n)}):(this.i=new Mt(function(t,n,e){r.ondata(t,n,e)}),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=C(t,0));try{this.i.push(t,n)}catch(t){this.ondata(t,null,null)}},t.compression=8,t}();_e.AsyncUnzipInflate=zn;var kn=function(){function t(t){this.onfile=t,this.k=[[]],this.o={0:wn},this.c=0,this.p=B}return t.prototype.push=function(t,r){var e=this;for(this.onfile||I(5),this.p||I(4);;)if(this.c>0){var i=Math.min(this.c,t.length),o=t.subarray(0,i);if(this.c-=i,this.d?this.d.push(o,!this.c):this.k[0].push(o),!(t=t.subarray(i)).length)break}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,c=this.c,l=c&&this.d,p=function(){var t=ut(h,a);if(67324752==t){s=1,u=a,v.d=null,v.c=0;var n=at(h,a+6),r=at(h,a+8),i=2048&n,o=8&n,l=at(h,a+26),p=at(h,a+28);if(f>a+30+l+p){var d=[];v.k[1]=v.k[0],v.k[0]=d,s=2;var g,y=sn(ut(h,a+10)),m=ut(h,a+18),b=ut(h,a+22),w=on(h.subarray(a+30,a+=30+l),i,v.filenameDecoder),x=un(h,a,p,m,b,0),z=x[0],k=x[1];o&&(z=-1-x[3]),a+=p,v.c=z;var M={name:w,compression:r,mtime:y,start:function(){if(M.ondata||I(5),z){var t=e.o[r];t||M.ondata(I(14,"unknown compression type "+r,1),null,null),(g=z<0?new t(w):new t(w,z,k)).ondata=function(t,n,r){M.ondata(t,n,r)};for(var n=0,i=d;n<i.length;n++)g.push(i[n],!1);e.k[0]==d&&e.c?e.d=g:g.push(B,!0)}else M.ondata(null,B,!0)},terminate:function(){g&&g.terminate&&g.terminate()}};z>=0&&(M.size=z,M.originalSize=k),v.onfile(M)}return"break"}if(c){if(134695760==t)return u=a+=12+(-2==c&&8),s=3,v.c=0,"break";if(33639248==t)return u=a,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=B,c<0){var d=h.subarray(0,s?u-12-(-2==c&&8)-(134695760==ut(h,u-16)&&4):a);l?l.push(d,!!s):this.k[+(2==s)].push(d)}if(t=h.subarray(a),s<2){this.p=t;break}}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=kn;var Mn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function Sn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i=[],o=function(){for(var t=0;t<i.length;++t)i[t]()},s=Object.create(null),a=function(t,n){Mn(function(){e(t,n)})};Mn(function(){a=e});for(var u=t.length,h=u-22;101010256!=ut(t,h);--h)if(h<0||u-h>65558)return a(I(13,0,1),null),o;var f=at(t,h+8),c=ut(t,h+16);if(117853008==ut(t,h-20)){var l=ht(t,h-12);101075792==ut(t,l)&&(f=ut(t,l+32),c=ht(t,l+48))}if(f)for(var p,v=f,d=r&&r.filter,g=r&&r.filenameDecoder,y=function(r){var e,h=function(t,n){t?(r=v,o(),a(t,null)):(n&&(s[e]=n),--f||a(null,s))};try{var l=an(t,c,g),y=l[0],m=l[1],b=l[2],w=l[3],x=l[4],z=l[5],k=l[6],M=en(t,l[7]);e=x,((c=z)>u||M+b>u||8==y&&w>1032*b)&&I(13),!d||d({name:e,compression:y,mtime:m,attrs:k,size:b,originalSize:w})?y?8==y?w<524288||b>.8*w?Mn(function(){try{h(null,At(t.subarray(M,M+b),{out:new n(w)}))}catch(t){h(t,null)}}):i.push(St(C(t,M,M+b),{size:w,consume:!0},h)):I(14,"unknown compression type "+y):h(null,C(t,M,M+b)):h(null,null)}catch(t){h(t,null)}p=r},m=0;m<v;++m)y(m),m=p;else a(null,s);return o}function An(t,r){for(var e=Object.create(null),i=t.length,o=i-22;101010256!=ut(t,o);--o)(o<0||i-o>65558)&&I(13);var s=at(t,o+8),a=ut(t,o+16);if(117853008==ut(t,o-20)){var u=ht(t,o-12);101075792==ut(t,u)&&(s=ut(t,u+32),a=ht(t,u+48))}if(!s)return e;for(var h=r&&r.filter,f=r&&r.filenameDecoder,c=0;c<s;++c){var l=an(t,a,f),p=l[0],v=l[1],d=l[2],g=l[3],y=l[4],m=l[5],b=l[6],w=en(t,l[7]);((a=m)>i||w+d>i||8==p&&g>1032*d)&&I(13),h&&!h({name:y,compression:p,mtime:v,attrs:b,size:d,originalSize:g})||(p?8==p?e[y]=At(t.subarray(w,w+d),{out:new n(g)}):I(14,"unknown compression type "+p):e[y]=C(t,w,w+d))}return e}return _e});
+;
+ const stages=['立项','文献','大纲','撰写','图表','核验','审稿','导出']
+ function blank(){
+ return {title:'未命名论文',goal:12000,stage:0,sections:['摘要','引言','相关工作','研究方法','实验与结果','讨论与结论'].map(title=>({title,text:''})),refs:[],figures:'',review:''}
+}
+ function check(p){
+ const str=x=>typeof x==='string',filled=x=>str(x)&&x.trim()
+ if(!p||!filled(p.title)||!Number.isSafeInteger(p.goal)||p.goal<1||!Number.isInteger(p.stage)||!stages[p.stage]||
+ !Array.isArray(p.sections)||!p.sections.length||!p.sections.every(s=>filled(s.title)&&str(s.text))||
+ !Array.isArray(p.refs)||!p.refs.every(r=>str(r.key)&&/^[a-zA-Z0-9_.:-]{1,100}$/.test(r.key)&&filled(r.title))||
+ new Set(p.refs.map(r=>r.key)).size!==p.refs.length||!str(p.figures)||!str(p.review)||JSON.stringify(p).length>400000)
+ throw Error('请检查标题、字数目标、章节及唯一引用键。项目上限为 40 万字符。')
+ return p
+}
+ function audit(p){
+ const issues=[],keys=[],known=new Set(p.refs.map(r=>r.key))
+ let count=0
+ for(const [i,s] of [...p.sections,{title:'图表',text:p.figures}].entries()){
+  if(!s.text.trim()&&i<p.sections.length)issues.push([i,'正文为空'])
+  count+=Array.from(s.text.replace(/\[@[^\]]*\]|\s/gu,'')).length
+  s.text.split('\n').forEach((line,n)=>{
+   for(const m of line.matchAll(/\[@([^\]\n]*)(\]|$)/g)){
+    if(!m[2]||!known.has(m[1]))issues.push([i,'第 '+(n+1)+' 行 · 未登记或格式错误 '+m[0]])
+    else if(!keys.includes(m[1]))keys.push(m[1])
+   }
+   if(/\d\s*[%％]/.test(line)&&!line.includes('[@'))issues.push([i,'第 '+(n+1)+' 行 · 请复核百分比来源'])
+  })
+ }
+ return {count,issues,keys,unused:p.refs.filter(r=>!keys.includes(r.key)).map(r=>r.key)}
+}
+ function markdown(p){
+ const {keys}=audit(p)
+ const body=[...p.sections,...(p.figures?[{title:'图表',text:p.figures}]:[])].map(s=>'## '+s.title+'\n\n'+s.text.replace(/\[@([^\]\n]+)\]/g,(m,k)=>keys.includes(k)?'<sup>['+(keys.indexOf(k)+1)+']</sup>':m))
+ return ['# '+p.title,...body,...(keys.length?['## 参考文献',...keys.map((k,i)=>'['+(i+1)+'] '+p.refs.find(r=>r.key===k).title)]:[])].join('\n\n')
+}
+ function importRefs(p,lines){
+ const refs=p.refs.slice(),seen=new Set(refs.map(r=>r.key))
+ for(const [i,line] of lines.split(/\r?\n/).entries()){
+  if(!line.trim())continue
+  const m=line.trim().match(/^([a-zA-Z0-9_.:-]{1,100})\s+(.+)$/)
+  if(!m||seen.has(m[1]))throw Error('第 '+(i+1)+' 行格式不正确或引用键重复，未导入任何条目')
+  refs.push({key:m[1],title:m[2]});seen.add(m[1])
+ }
+ if(refs.length===p.refs.length)throw Error('请粘贴至少一条文献')
+ return check({...p,refs})
+}
+ function reviseRef(p,index,key,title){
+ const old=p.refs[index].key
+ const refs=p.refs.map((r,j)=>j===index?{key,title}:r)
+ const rename=t=>t.replaceAll('[@'+old+']',()=> '[@'+key+']')
+ return check({...p,refs,sections:p.sections.map(s=>({...s,text:rename(s.text)})),figures:rename(p.figures)})
+}
+ function blind(p,terms=''){
+ const keys=new Map()
+ let text=[...p.sections,{title:'图表',text:p.figures}].filter(s=>s.text.trim()&&!/^(?:致谢|作者简介|基金项目|参考文献|acknowledg|references)/i.test(s.title.trim())).map(s=>s.title+'\n'+s.text).join('\n\n')
+ text=text.replace(/^\s*(?:作者|通讯作者|单位|学号|学院|学校|导师|指导教师|基金项目|姓名|邮箱|电话|author|affiliation)\s*[:：].*$/gmi,'[身份信息已移除]')
+ .replace(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/g,'[邮箱]').replace(/\b1[3-9]\d{9}\b/g,'[手机]')
+ .replace(/\[@([^\]\n]+)\]/g,(_,k)=>{if(!keys.has(k))keys.set(k,keys.size+1);return '['+keys.get(k)+']'})
+ for(const term of [p.title,...terms.split(/[,，\n]/)].map(x=>x.trim()).filter(Boolean).sort((a,b)=>b.length-a.length))text=text.replaceAll(term,'[已隐藏]')
+ return text.trim()
+}
+ function preflight(p){
+ const a=audit(p),out=['本地预检 · 不评价学术质量']
+ for(const [i,m] of a.issues)out.push((p.sections[i]?.title||'图表')+' · '+m)
+ for(const s of p.sections){
+  if(/待补|待填|TODO|TBD|此处插入/i.test(s.text))out.push(s.title+' · 存在待填内容')
+  if(/显著|优于|提升/.test(s.text)&&!/\[@/.test(s.text)&&!/\d/.test(s.text))out.push(s.title+' · 请定位结论所依据的数据或文献')
+ }
+ if(a.unused.length)out.push('未被引用的条目 '+a.unused.join('、'))
+ if(out.length===1)out.push('上述规则未发现问题')
+ return out.join('\n')
+}
+
+;
+// Split into paragraphs while retaining blank lines and original line endings.
+ function protectedTerms(value=''){
+ if(typeof value!=='string'||value.length>600)throw Error('请将保护词控制在 600 字以内')
+ return [...new Set(value.split(/[,，、\n]/).map(x=>x.trim()).filter(Boolean))]
+}
+ function editableLines(text){
+ let fence='',math=false
+ return text.split('\n').map((raw,n)=>{
+  const line=raw.trim()
+  const marker=line.match(/^(\x60{3,}|~{3,})/)?.[1]
+  if(marker){if(!fence)fence=marker;else if(marker===fence)fence='';return null}
+  if(fence)return null
+  if((line.match(/\$\$/g)||[]).length%2){math=!math;return null}
+  if(math||!line||/[\x60$\\|=]|^#|^>|^(?:图|表)\s*\d|^(?:关键词|关键字|参考文献|keywords)\s*[:：]?|^\[\d+\]|https?:\/\//i.test(line))return null
+  return {n,line}
+ }).filter(Boolean)
+}
+function signature(line){
+ return line.match(/\[@[^\]\n]*\]|\[[0-9,，–—\s-]+\]|“[^”]*”|「[^」]*」|"[^"]*"|《[^》]*》|[+−-]?\d+(?:[.,]\d+)*(?:[%％‰℃°]|万|亿|千米|公里|毫秒|分钟|小时|秒|米|年|月|日|倍|人|次)?|[A-Za-z]+(?:[-_.][A-Za-z]+)*|未能|尚未|并非|不能|不得|不|无|可能|或许|显著|至少|至多|高于|低于|增加|减少|下降|提高|降低/g)||[]
+}
+ function safeChange(before,after,terms=[]){
+ if(typeof after!=='string'||!after.trim()||/[\r\n\x00]/.test(after)||after.length>before.length*1.6+8||after.length<before.length*.45)return false
+ if(JSON.stringify(signature(before))!==JSON.stringify(signature(after)))return false
+ if(!terms.every(k=>before.split(k).length===after.split(k).length))return false
+ return true
+}
+ function concise(line){
+ return line.replace(/(^|[。！？])(?:值得一提的是|需要指出的是|众所周知|毋庸置疑|不难发现|综上所述|总而言之|总的来说|由此可见|从某种意义上来说)[，,]\s*(?=[^，。！？])/g,'$1')
+ .replaceAll('在当前阶段','目前').replaceAll('在现阶段','现阶段')
+ .replaceAll('在实际应用的过程中','在实际应用中').replaceAll('在具体实施的过程中','在实施过程中')
+ .replaceAll('在此基础之上','在此基础上').replaceAll('从而使得','从而使')
+ .replaceAll('具有十分重要的意义','具有重要意义').replaceAll('起到了至关重要的作用','起了关键作用')
+ .replaceAll('发挥着至关重要的作用','发挥着关键作用').replaceAll('通过对比可以发现','对比发现')
+ .replace(/(本文|本研究|本实验)对([^，。；\n]{1,36}?)进行了(分析|测试|评估|比较|验证|讨论|调查|研究)(?=[，。；、]|$)/g,'$1$3了$2')
+ .replaceAll('进行进一步的','进一步').replaceAll('为了能够','为了')
+ .replaceAll('涉及到','涉及').replaceAll('并且同时','同时').replaceAll('截至目前为止','截至目前')
+ .replaceAll('是否能够','能否').replaceAll('基本上来说','基本上')
+ .replace(/由于([^，。；\n]{1,30}?)的原因(?=[，,])/g,'由于$1').replaceAll('主要原因是因为','主要原因是')
+}
+ function proposals(text,terms=[],modelRows=null){
+ const list=[],skipped=[]
+ for(const {n,line} of editableLines(text)){
+  const after=modelRows?modelRows.get(n):concise(line)
+  if(after===line)continue
+  if(!safeChange(line,after,terms)){skipped.push(n+1);continue}
+  list.push({n,before:line,after:after.trim()})
+ }
+ return {list,skipped}
+}
+ function applyLines(text,list){
+ const lines=text.split('\n')
+ for(const {n,before,after} of list){
+  if(lines[n]?.trim()!==before)throw Error('原文已变化，请重新生成')
+  lines[n]=lines[n].replace(before,()=>after)
+ }
+ return lines.join('\n')
+}
+
+;
+let lastPolish=null,polishDraft=null,lockedWords=''
+function polishPanel(){
+ return '<details id="polish"><summary>自动润色 · 精简套话与重复表达</summary><p class="muted">先预览，后应用。只处理正文，不改标题、文献库和审稿记录。选区按完整段落处理。</p><div class="row"><select id="scope" aria-label="润色范围"><option value="one">当前章</option><option value="part">选中段落</option><option value="all">全部正文（本地）</option></select><input id="locked" maxlength="600" placeholder="保护术语，用逗号分隔" value="'+esc(lockedWords)+'"></div><div class="actions">'+btn('pol-local','本地自动精简')+(live?btn('pol-ai','模型润色'):'')+(lastPolish?btn('pol-undo','撤回上次润色'):'')+'</div><div id="polSettings" hidden><div class="row"><select id="polProvider" aria-label="服务商"></select><select id="polModel" aria-label="润色模型"></select>'+btn('pol-run','生成建议')+'</div><small>将发送指定正文和保护词给所选模型，可能消耗额度。</small></div><div id="polStatus" role="status"></div><div id="polResults"></div></details>'
+}
+async function polishModels(){
+ const form=$('#polProvider'),provider=form.value
+ options('#polModel',[])
+ if(!provider)return
+ const status=$('#polStatus')
+ status.textContent='正在读取模型…'
+ try{
+  const list=await requestAction('models',{provider})
+  if(!form.isConnected||form.value!==provider)return
+  options('#polModel',list)
+  status.textContent=list.length?'':'此服务暂无模型'
+ }catch(e){status.textContent=e.message}
+}
+function polishTargets(){
+ const s=$('#scope').value
+ if(s==='all')return p.sections.map((v,j)=>({j,text:v.text,offset:0})).filter(({j,text})=>text.trim()&&!/^(摘要|abstract|关键词|keywords|参考文献|references|致谢|附录)/i.test(p.sections[j].title.trim()))
+ const t=$('textarea[data-field=text]')
+ if(s==='one')return [{j:i,text:p.sections[i].text,offset:0}]
+ if(t.selectionStart===t.selectionEnd)throw Error('请在上方正文框中选中要润色的文字')
+ const offset=t.value.slice(0,t.selectionStart).split('\n').length-1
+ const end=t.value.slice(0,t.selectionEnd-1).split('\n').length
+ return [{j:i,text:p.sections[i].text.split('\n').slice(offset,end).join('\n'),offset}]
+}
+function replaceTexts(changesByChapter){
+ const sections=p.sections.map((s,j)=>changesByChapter.has(j)?{...s,text:changesByChapter.get(j)}:s)
+ p=check({...p,sections})
+ polishDraft=null;edit();view()
+ $('#polish').open=true
+}
+async function polishClick(a,b){
+ const status=$('#polStatus'),out=$('#polResults')
+ if(a==='pol-undo'){
+  if(!lastPolish||lastPolish.some(x=>p.sections[x.j]!==x.section||x.section.text!==x.after))throw Error('相关章节已编辑或移动，为避免覆盖，请用历史版本恢复')
+  const prior=lastPolish
+  lastPolish=null
+  replaceTexts(new Map(prior.map(x=>[x.j,x.before])))
+  $('#polStatus').textContent='已撤回上一次润色，请保存。';return
+ }
+ if(a==='pol-apply'){
+  if(!polishDraft||changes!==polishDraft.seq||$('#locked').value!==polishDraft.words)throw Error('正文或保护词已改变，请重新生成')
+  const grouped=new Map()
+  for(const c of out.querySelectorAll('input:checked')){
+   const row=polishDraft.rows[Number(c.value)]
+   if(!grouped.has(row.j))grouped.set(row.j,[])
+   grouped.get(row.j).push(row)
+  }
+  if(!grouped.size)throw Error('请勾选至少一段')
+  const records=[...grouped].map(([j,list])=>({j,before:p.sections[j].text,after:applyLines(p.sections[j].text,list)}))
+  const updated=new Map(records.map(x=>[x.j,x.after]))
+  check({...p,sections:p.sections.map((s,j)=>updated.has(j)?{...s,text:updated.get(j)}:s)})
+  lastPolish=records
+  replaceTexts(updated)
+  for(const x of records)x.section=p.sections[x.j]
+  $('#polStatus').textContent='已应用到 '+records.length+' 个章节。可撤回，请核对语义后保存。';return
+ }
+ if(a==='pol-ai'){
+  $('#polSettings').hidden=false
+  const providers=await requestAction('providers')
+  if(!b.isConnected)return
+  options('#polProvider',providers)
+  if(!providers.length)status.textContent='请先在 Harness 配置模型'
+  else await polishModels()
+  return
+ }
+ const useAI=a==='pol-run',seq=changes,words=$('#locked').value
+ lockedWords=words
+ const terms=protectedTerms(words),targets=polishTargets()
+ if(!targets.some(x=>x.text.trim()))throw Error('未找到可润色正文。全部正文默认跳过摘要、关键词、参考文献、致谢和附录。')
+ if(useAI&&$('#scope').value==='all')throw Error('模型模式请选当前章或选中段落')
+ const rows=[],skipped=[]
+ out.replaceChildren();polishDraft=null
+ try{
+  for(const {j,text,offset} of targets){
+   let result
+   if(useAI){
+    const provider=$('#polProvider').value,model=$('#polModel').value
+    if(!provider||!model)throw Error('请选择服务和模型')
+    if(text.length>8000)throw Error('本次超过 8000 字符，请选中较短的段落')
+    if(!confirm('将本次正文（'+text.length+' 字符）及保护词发送至 '+provider+' / '+model+'，可能消耗额度。继续？'))return
+    status.textContent='正在生成润色建议…';b.disabled=true;reviewBusy=true
+    result=await requestAction('polish',{provider,model,text,terms:words})
+   }else result=proposals(text,terms)
+   for(const item of result.list)rows.push({...item,n:item.n+offset,j})
+   for(const n of result.skipped)skipped.push(p.sections[j].title+' 第 '+(n+offset)+' 行')
+  }
+ }finally{b.disabled=false;reviewBusy=false}
+ if(seq!==changes||$('#locked').value!==words)throw Error('内容已变动，请重新生成')
+ polishDraft={seq,words,rows}
+ status.textContent='建议修改 '+rows.length+' 段。'+(skipped.length?'保护检查跳过 '+skipped.length+' 段（'+skipped.slice(0,5).join('，')+'）。':'')+'请复核事实、语气和因果关系。'
+ if(!rows.length)return
+ out.innerHTML='<div class="diffs">'+rows.map((r,k)=>'<label class="item"><input type="checkbox" value="'+k+'" checked> '+esc(p.sections[r.j].title)+' · 第 '+(r.n+1)+' 行<div class="orig">'+esc(r.before)+'</div><div class="rewrite">'+esc(r.after)+'</div></label>').join('')+'</div>'+btn('pol-apply','应用勾选的修改')
+}
+
+;
+// A single set of paragraphs, citations and tables for print and Word.
+function publication(p){
+ const {keys}=audit(p)
+ const numbers=new Map(keys.map((key,i)=>[key,i+1]))
+ const entries=new Map(p.refs.map(r=>[r.key,r.title]))
+ const blocks=[{kind:'title',text:p.title}]
+ for(const s of [...p.sections,...(p.figures?[{title:'图表',text:p.figures}]:[])]){
+  blocks.push({kind:'heading',text:s.title})
+  const lines=s.text.split(/\r?\n/)
+  const cells=l=>l.trim().slice(1,-1).split('|').map(c=>c.trim())
+  const isRow=l=>/^\s*\|.+\|\s*$/.test(l||'')
+  for(let j=0;j<lines.length;j++){
+   if(isRow(lines[j])&&isRow(lines[j+1])&&cells(lines[j+1]).every(x=>/^:?-{3,}:?$/.test(x))&&cells(lines[j]).length===cells(lines[j+1]).length){
+    const rows=[cells(lines[j])]
+    j++
+    while(isRow(lines[j+1])&&cells(lines[j+1]).length===rows[0].length)rows.push(cells(lines[++j]))
+    blocks.push({kind:'table',rows})
+   }else if(lines[j].trim())blocks.push({kind:'body',text:lines[j]})
+  }
+ }
+ if(keys.length)blocks.push({kind:'heading',text:'参考文献'})
+ keys.forEach((k,j)=>blocks.push({kind:'ref',text:'['+(j+1)+'] '+entries.get(k)}))
+ function runs(text,kind,format){
+  if(!['body','cell'].includes(kind))return format(text,false)
+  return text.split(/(\[@[a-zA-Z0-9_.:-]+\])/g).map(x=>{
+   const n=x.startsWith('[@')&&x.endsWith(']')&&numbers.get(x.slice(2,-1))
+   return n?format('['+n+']',true):format(x,false)
+  }).join('')
+ }
+ return {blocks,runs}
+}
+function proof(p){
+ const {blocks,runs}=publication(p)
+ const render=(s,k)=>runs(s,k,(x,sup)=>sup?'<sup>'+x+'</sup>':esc(x))
+ return blocks.map(({kind,text,rows})=>{
+  if(rows)return '<table>'+rows.map((row,j)=>'<tr>'+row.map(x=>j?'<td>'+render(x,'cell')+'</td>':'<th>'+render(x,'cell')+'</th>').join('')+'</tr>').join('')+'</table>'
+  const tag=kind==='title'?'h1':kind==='heading'?'h2':'p'
+  return '<'+tag+' class="'+kind+'">'+render(text,kind)+'</'+tag+'>'
+ }).join('')
+}
+function wordFile(p){
+ const {blocks,runs}=publication(p)
+ const border=(side,sz)=>'<w:'+side+' w:val="single" w:sz="'+sz+'" w:color="000000"/>'
+ function paragraph(text,kind){
+  const center=kind==='title',bold=center||kind==='heading'||kind==='header'
+  const size=center?36:kind==='heading'?30:kind==='body'?24:21
+  const props=(bold?'<w:keepNext/>':'')+'<w:spacing w:before="'+(bold?160:0)+'" w:after="100" w:line="360" w:lineRule="auto"/>'+(kind==='body'?'<w:ind w:firstLineChars="200"/>':'')+(center?'<w:jc w:val="center"/>':'')+(kind==='heading'?'<w:outlineLvl w:val="0"/>':'')
+  const content=runs(text,kind==='header'?'cell':kind,(x,sup)=>{
+   const safe=esc(x.toWellFormed().replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,''))
+   return '<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="'+(bold?'黑体':'宋体')+'"/>'+(bold?'<w:b/>':'')+'<w:sz w:val="'+size+'"/>'+(sup?'<w:vertAlign w:val="superscript"/>':'')+'</w:rPr><w:t xml:space="preserve">'+safe+'</w:t></w:r>'
+  })
+  return '<w:p><w:pPr>'+props+'</w:pPr>'+content+'</w:p>'
+ }
+ function table(rows){
+  const width=Math.floor(9026/rows[0].length)
+  const grid=rows[0].map(()=>'<w:gridCol w:w="'+width+'"/>').join('')
+  const body=rows.map((row,j)=>'<w:tr>'+(!j?'<w:trPr><w:tblHeader/></w:trPr>':'')+row.map(x=>'<w:tc><w:tcPr><w:tcW w:w="'+width+'" w:type="dxa"/>'+(!j?'<w:tcBorders>'+border('bottom',6)+'</w:tcBorders>':'')+'</w:tcPr>'+paragraph(x,j?'cell':'header')+'</w:tc>').join('')+'</w:tr>').join('')
+  return '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+border('top',12)+border('bottom',12)+'</w:tblBorders></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+body+'</w:tbl>'
+ }
+ const body=blocks.map(b=>b.rows?table(b.rows):paragraph(b.text,b.kind)).join('')
+ const xml=x=>fflate.strToU8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+x)
+ return fflate.zipSync({
+ '[Content_Types].xml':xml('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'),
+ '_rels/.rels':xml('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'),
+ 'word/document.xml':xml('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>')
+ })
+}
+function downloadFile(name,data,type){
+ const link=document.createElement('a')
+ link.download=name
+ link.href=URL.createObjectURL(new Blob([data],{type}))
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+function overleaf(p){
+ const {blocks,runs}=publication(p)
+ const tex=x=>x.replace(/[\x00-\x1f]/g,' ').replace(/[\\{}%&#_$^~<>]/g,c=>({'\\':'\\textbackslash{}','^':'\\textasciicircum{}','~':'\\textasciitilde{}','<':'\\textless{}','>':'\\textgreater{}'}[c]||'\\'+c))
+ const render=(s,k)=>runs(s,k,(x,sup)=>sup?'\\textsuperscript{\\cite{ref'+x.slice(1,-1)+'}}':tex(x))
+ // $…$、$$…$$ 保留为公式；可读写文件或改宏的命令按纯文本转义
+ const unsafe=/\^\^|\\(?:input|include|write|read|open|def|edef|gdef|xdef|let|catcode|csname|immediate|special|usepackage|loop)/
+ const rich=(s,k)=>s.split(/(\$\$[^$]+\$\$|\$(?![\s$])[^$\n]*?[^\s$\\]\$(?!\d))/).map((x,j)=>j%2&&!unsafe.test(x)?x:render(x,k)).join('')
+ const lines=['% !TeX program = xelatex','\\documentclass[UTF8,a4paper,12pt,fontset=fandol]{ctexart}','\\usepackage[margin=25mm]{geometry}','\\usepackage{booktabs,tabularx,amsmath,amssymb,graphicx}','\\setlength{\\emergencystretch}{3em}','\\begin{document}']
+ const keys=audit(p).keys
+ const content=keys.length?blocks.slice(0,-keys.length-1):blocks
+ for(const {kind,text,rows} of content){
+  if(kind==='title')lines.push('\\begin{center}\\LARGE\\bfseries '+tex(text)+'\\end{center}')
+  else if(kind==='heading')lines.push('\\section*{'+tex(text)+'}')
+  else if(rows){
+   lines.push('\\par\\medskip\\noindent\\begin{tabularx}{\\linewidth}{*{'+rows[0].length+'}{X}}','\\toprule')
+   rows.forEach((row,i)=>{lines.push(row.map(c=>rich(c,'cell')).join(' & ')+' \\\\');if(!i)lines.push('\\midrule')})
+   lines.push('\\bottomrule','\\end{tabularx}\\par\\medskip')
+  }else{
+   const img=text.trim().match(/^!\[([^\]]*)\]\(([A-Za-z0-9_\/-]+\.(?:png|jpe?g|pdf))\)$/i)
+   if(img)lines.push('\\begin{center}\\IfFileExists{'+img[2]+'}{\\includegraphics[width=.8\\linewidth]{'+img[2]+'}}{\\fbox{\\detokenize{'+img[2]+'}}}\\par '+tex(img[1])+'\\end{center}')
+   else lines.push(rich(text,'body')+'\\par')
+  }
+ }
+ if(keys.length)lines.push('\\bibliographystyle{unsrt}','\\bibliography{refs}')
+ lines.push('\\end{document}')
+ const refs=keys.map((k,i)=>'@misc{ref'+(i+1)+',\n  howpublished = {'+tex(p.refs.find(r=>r.key===k).title)+'}\n}').join('\n\n')
+ const pack={'main.tex':lines.join('\n'),'refs.bib':refs||'% No citations','README.txt':'在 Overleaf 上传整个 ZIP，主文件 main.tex，编译器 XeLaTeX。使用 BibTeX 与 unsrt，未登记引用以原文保留。完整文献条目作为 howpublished 保留。表格不跨页。'}
+ return fflate.zipSync(Object.fromEntries(Object.entries(pack).map(([k,v])=>[k,fflate.strToU8(v)])))
+}
+
+;
+let hits=[],queryText='',reviewBusy=false
+async function requestAction(op,args={}){
+ const r=await fetch('/paper-studio/action',{method:'POST',headers:{'X-Paper-Key':key,'Content-Type':'application/json'},body:JSON.stringify({op,...args})})
+ const result=await r.json()
+ if(!r.ok)throw Error(result.error||'请重新打开工作台')
+ return result.value
+}
+function results(){
+ return hits.map((r,j)=>{
+ const exists=p.refs.some(x=>x.title.toLowerCase().includes('doi: '+r.doi)&&x.title.toLowerCase().endsWith(r.doi))
+ return '<div class="item">'+esc(r.entry)+'<br><a target="_blank" rel="noopener noreferrer" href="https://doi.org/'+esc(encodeURIComponent(r.doi).replace(/%2F/g,'/'))+'">查看来源</a>　'+(exists?'已收录':btn('take'+j,'加入文献库'))+'</div>'
+ }).join('')
+}
+function searchBox(){
+ return live?'<section class="assist"><b>Crossref 学术检索</b><p class="muted">仅发送查询词。收录前请核对题名、作者与来源。</p><div class="row"><input maxlength="200" id="query" placeholder="关键词、文章标题或 DOI" value="'+esc(queryText)+'">'+btn('search','联网检索')+'</div><div id="hits" role="status">'+results()+'</div></section>':'<p class="muted">联网检索需在 Harness 插件内使用。</p>'
+}
+function reviewBox(){
+ return '<section class="assist"><b>匿名审稿</b><p class="muted">自动移除标题栏、文献表、已有评语和部分身份标记。请检查预览中是否还有可识别信息。</p><input id="terms" placeholder="额外隐藏的姓名、单位等，用逗号分隔"><div class="actions">'+btn('preview','生成匿名稿')+btn('preflight','本地预检')+'</div><pre id="local"></pre><div id="blind" hidden><label>匿名稿预览 · 可编辑，不改变原文<textarea id="anon" aria-label="匿名稿"></textarea></label>'+(live?'<div class="row"><select id="provider" aria-label="服务商"></select><select id="model" aria-label="模型"></select>'+btn('send','发送匿名稿并审稿')+'</div><small>仅发送上方文本到所选模型，可能消耗模型额度。报告会追加到审稿记录。</small>':'<small>模型审稿需使用 Harness 插件。</small>')+'<p id="reviewStatus" role="status"></p></div></section>'
+}
+function options(id,items){
+ const select=$(id)
+ if(select)select.replaceChildren(...items.map(x=>new Option(x,x)))
+}
+async function models(){
+ const provider=$('#provider').value
+ options('#model',[])
+ if(!provider)return
+ $('#reviewStatus').textContent='正在读取可用模型…'
+ try{
+ const list=await requestAction('models',{provider})
+ if($('#provider')?.value!==provider)return
+ options('#model',list)
+ $('#reviewStatus').textContent=list.length?'':'该服务未提供模型列表，请检查配置'
+ }catch(e){msg(e.message)}
+}
+async function action(a,b){
+ if(a==='overleaf'){downloadFile('paper-overleaf.zip',overleaf(check(p)),'application/zip');return}
+ if(a==='search'){
+  queryText=$('#query').value.trim()
+  if(!queryText)throw Error('请输入查询词')
+  const out=$('#hits')
+  out.textContent='正在检索 Crossref…';b.disabled=true
+  try{const found=await requestAction('search',{query:queryText});if(!out.isConnected)return;hits=found;out.innerHTML=results()||'未检索到相关条目'}
+  catch(e){out.textContent=e.message}finally{b.disabled=false}
+  return
+ }
+ if(a.startsWith('take')){
+  const r=hits[Number(a.slice(4))]
+  let key=r.key,n=2
+  while(p.refs.some(x=>x.key===key))key=r.key+'_'+n++
+  p=check({...p,refs:[...p.refs,{title:r.entry,key}]})
+  edit();view();msg('已加入 [@'+key+']，请保存');return
+ }
+ if(a==='preflight'){$('#local').textContent=preflight(p);return}
+ if(a==='preview'){
+  $('#anon').value=blind(p,$('#terms').value)
+  $('#blind').hidden=false
+  if(!live)return
+  const node=$('#provider')
+  const providers=await requestAction('providers')
+  if(!node.isConnected)return
+  options('#provider',providers)
+  if(!providers.length)$('#reviewStatus').textContent='未发现模型服务，请先配置 Harness'
+  else await models()
+  return
+ }
+ if(a==='send'){
+  const provider=$('#provider').value,model=$('#model').value,text=$('#anon').value
+  if(!model||!provider||!text.trim())throw Error('请选择可用模型并检查匿名稿')
+  if(text.length>40000)throw Error('请分章审稿，每次最多 40000 字符')
+  if(!confirm('确认将预览中的 '+text.length+' 个字符发送至 '+provider+' / '+model+'？此次调用可能消耗额度。'))return
+  const status=$('#reviewStatus')
+  status.textContent='模型正在审稿，请保持页面打开…';reviewBusy=true;b.disabled=true
+  try{
+   const report=await requestAction('review',{provider,model,text})
+   p=check({...p,review:[p.review,'模型评审 · '+provider+' / '+model+'\n'+report].filter(Boolean).join('\n\n')})
+   $('textarea[data-field="review"]').value=p.review;edit()
+   status.textContent='报告已追加，请保存稿件。'
+  }catch(e){status.textContent=e.message}
+  finally{reviewBusy=false;b.disabled=false}
+ }
+}
+
+const $=s=>document.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const live=location.protocol!=='file:'&&location.pathname==='/paper-studio',key=location.hash.slice(1),localKey='paperStudioDemo1'
+let p=blank(),rev=0,i=0,dirty=false,ready=false,changes=0
+const msg=t=>$('#notice').textContent=t
+let versions=[]
+async function api(data,version){
+ const r=await fetch('/paper-studio/data',{method:data?'PUT':'GET',headers:{'X-Paper-Key':key,...(version?{'X-Paper-Version':String(version)}:{}),'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined})
+ const result=await r.json().catch(()=>({}))
+ if(!r.ok)throw Error(result.error||'请先登录 Harness，再用 paper_open 获取新路径')
+ return result
+}
+function stats(){
+ const a=audit(p)
+ $('h1').textContent=p.title
+ $('#status').textContent=(live?'会话':'离线')+' · '+(dirty?'未保存':'版本 '+rev)
+ $('#stats').innerHTML='<progress max="'+p.goal+'" value="'+a.count+'"></progress>'+a.count.toLocaleString()+' / '+p.goal.toLocaleString()+' 字符　 ·　'+p.refs.length+' 篇文献　 ·　'+a.issues.length+' 项待查 <button class="push" data-go="5">引文核验</button>'
+}
+function edit(){dirty=true;changes++;stats()}
+$('#save').onclick=async()=>{
+ if(!ready||$('#save').disabled)return
+ $('#save').disabled=true
+ const seq=changes
+ try{
+ check(p)
+ if(live)rev=(await api({rev,p})).rev
+ else{
+ const old=JSON.parse(localStorage.getItem(localKey))
+ if((old?.rev||0)!==rev)throw Error('版本冲突，请先备份')
+ localStorage.setItem(localKey,JSON.stringify({rev:rev+1,p,history:old?[{rev:old.rev,p:old.p},...(old.history||[])].slice(0,3):[]}));rev++
+ }
+ if(rev>1)versions=[rev-1,...versions].slice(0,3)
+ if($('#history'))$('#history').innerHTML=historyButtons()
+ dirty=changes!==seq;stats();msg('已保存版本 '+rev)
+ }catch(e){msg(e.message+' · 可在导出页备份 JSON')}finally{$('#save').disabled=false}
+}
+window.onbeforeunload=e=>{if(dirty||reviewBusy){e.preventDefault();e.returnValue=''}}
+function btn(a,t){return '<button data-act="'+a+'">'+esc(t)+'</button>'}
+function input(k,v){return '<input data-field="'+k+'" aria-label="'+k+'" value="'+esc(v)+'">'}
+function historyButtons(){return versions.map(n=>btn('restore'+n,'载入版本 '+n)).join('')||'暂无历史版本'}
+function view(){
+ stats()
+ $('nav').innerHTML=stages.map((s,j)=>'<button style="--c:'+['#425544','#455a78','#343e60','#7a3640','#805238','#536662','#653946','#28483d'][j]+'" data-go="'+j+'" aria-current="'+(j===p.stage)+'"><span>0'+(j+1)+'</span>'+s+'</button>').join('')
+ const s=p.sections[i],a=audit(p)
+ let html=''
+ switch(p.stage){
+ case 0:html='<label>论文标题'+input('title',p.title)+'</label><label>目标字符数'+input('goal',p.goal)+'</label><label>从项目 JSON 恢复<input type="file" accept=".json" id="restore"></label><h3>历史版本</h3><p class="muted">保留最近 3 次保存前的稿件。载入后可先检查，再保存为新版本。</p><div id="history">'+historyButtons()+'</div>';break
+ case 1:html=searchBox()+'<form class="row"><input name="key" placeholder="引用键，如 li2025" required><input name="entry" placeholder="完整参考文献条目" required><button class="primary">添加文献</button></form><details><summary>批量导入文献</summary><small>每行一个引用键，空格后填写完整条目。重复键会标出行号。</small><textarea id="batch" placeholder="li2025 李某. 文章标题. 期刊, 2025."></textarea>'+btn('batch','确认导入')+'<div id="feedback" role="status"></div></details><input id="filter" placeholder="检索引用键、作者或标题">'+p.refs.map((r,j)=>'<div class="item">[@'+esc(r.key)+']　'+esc(r.title)+' '+btn('revise'+j,'编辑')+' '+btn('delref'+j,'移除')+'</div>').join('')+'<p>请自行核实来源。正文中用 [@引用键] 标注。</p>';break
+ case 2:case 3:
+ html='<aside>'+p.sections.map((r,j)=>'<button class="'+(i===j?'active':'')+'" data-act="sec'+j+'">'+String(j+1).padStart(2,'0')+'　'+esc(r.title)+' <small>'+Array.from(r.text.replace(/\[@[^\]]*\]|\s/gu,'')).length+'字</small></button>').join('')+btn('add','＋ 新增章节')+'</aside><div class="pad"><div class="row">'+input('heading',s.title)+btn('up','上移')+btn('down','下移')+btn('remove','删除')+'</div><textarea aria-label="正文" data-field="text" placeholder="输入正文，用 [@key] 引用文献…">'+esc(s.text)+'</textarea>'+(p.stage===3?polishPanel():'')+'<small>已登记引用　'+(p.refs.map(r=>btn('cite'+r.key,'[@'+r.key+']')).join(' ')||'暂无，可在文献页添加')+'</small></div>';break
+ case 4:case 6:{const k=p.stage===4?'figures':'review';html=(k==='review'?reviewBox():'')+(k==='figures'?'填写 Markdown 表格或图注，导出时附于正文后。 '+btn('table','插入表格'):'记录审稿意见、修改位置和回复。仅保存在项目中。')+'<textarea aria-label="'+k+'" data-field="'+k+'">'+esc(p[k])+'</textarea>';break}
+ case 5:html='<small>按行检查引用键、空章节与百分比提示，不验证文献真实性。</small>'+(a.issues.map(([j,m])=>'<div class="item">'+btn('jump'+j,(p.sections[j]?.title||'图表')+' · '+m+' →')+'</div>').join('')||'<p>上述规则未发现问题。</p>')+'<p>未引用文献　'+esc(a.unused.join('、')||'无')+'</p>';break
+ case 7:html='<div class="actions">'+btn('docx','下载 Word')+btn('pdf','打印 / 存为 PDF')+btn('overleaf','Overleaf ZIP')+btn('md','下载 Markdown')+btn('json','备份项目 JSON')+'</div><p class="muted">待查 '+a.issues.length+' 项。编号按首次出现排序，未知引用原样保留。打印时可关闭浏览器页眉和页脚。</p><section class="proof">'+proof(p)+'</section>'
+ }
+ $('article').innerHTML='<div class="bar"><small>0'+(p.stage+1)+' / 08</small><h2>'+['项目设置','文献库','章节大纲','正文撰写','图表附录','引文核验','审稿记录','导出稿件'][p.stage]+'</h2><div class="push"></div>'+(p.stage?btn('prev','上一步'):'')+(p.stage<7?'<button class="primary" data-act="next">下一阶段 →</button>':'')+'</div><div class="'+([2,3].includes(p.stage)?'split':'pad')+'">'+html+'</div>'
+ if($('aside .active'))$('aside').scrollLeft=$('aside .active').offsetLeft-$('aside').offsetLeft
+}
+document.oninput=e=>{
+ const k=e.target.dataset.field,v=e.target.value
+ if(e.target.id==='filter')document.querySelectorAll('.item').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(v.toLowerCase()))
+ if(!k)return
+ if(k==='heading'||k==='text'){p.sections[i][k==='heading'?'title':'text']=v;if(k==='heading')$('aside .active').textContent=(i+1)+'　'+v}
+ else p[k]=k==='goal'?Number(v):v
+ edit()
+}
+document.onsubmit=e=>{
+ e.preventDefault()
+ const f=new FormData(e.target),r={key:f.get('key').trim(),title:f.get('entry').trim()}
+ try{check({...p,refs:[...p.refs,r]});p.refs.push(r);edit();view();msg('')}catch(e){msg(e.message)}
+}
+document.onchange=async e=>{
+ if(e.target.id==='polProvider'){await polishModels();return}
+ if(e.target.id==='provider'){await models();return}
+ if(e.target.id!=='restore'||!e.target.files.length)return
+ try{const next=check(JSON.parse(await e.target.files[0].text()));if(confirm('替换当前编辑内容？保存后生效。')){p=next;i=0;edit();view()}}catch{msg('无法读取项目 JSON')}
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.id==='query'&&!e.isComposing)$('[data-act=search]').click()
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('#save').click()}
+})
+document.onclick=async e=>{
+ const b=e.target.closest('button')
+ if(!b||b.form||!ready||b.id==='save')return
+ const a=b.dataset.act||''
+ if(reviewBusy){msg('请等待模型任务完成');return}
+ if(a.startsWith('pol-')){
+  msg('')
+  try{await polishClick(a,b)}catch(e){if($('#polStatus'))$('#polStatus').textContent=e.message;else msg(e.message)}
+  return
+ }
+ if(['overleaf','search','preview','preflight','send'].includes(a)||a.startsWith('take')){
+  msg('')
+  try{await action(a,b)}catch(e){msg(e.message)}
+  return
+ }
+ msg('')
+ if(b.dataset.go!==undefined)p.stage=Number(b.dataset.go)
+ else if(a==='next')p.stage=Math.min(7,p.stage+1)
+ else if(a==='prev')p.stage=Math.max(0,p.stage-1)
+ else if(a.startsWith('sec')){i=+a.slice(3);view();return}
+ else if(a.startsWith('jump')){const j=+a.slice(4);if(p.sections[j]){i=j;p.stage=3}else p.stage=4}
+ else if(a==='add')i=p.sections.push({title:'新章节',text:''})-1
+ else if(a==='remove'){if(p.sections.length===1||!confirm('删除当前章节及正文？'))return;p.sections.splice(i,1);i=Math.min(i,p.sections.length-1)}
+ else if(a==='up'||a==='down'){let j=i+(a==='up'?-1:1);if(!p.sections[j])return;[p.sections[i],p.sections[j]]=[p.sections[j],p.sections[i]];i=j}
+ else if(a==='batch'){
+  try{p=importRefs(p,$('#batch').value)}catch(e){$('#feedback').textContent=e.message;return}
+ }
+ else if(a.startsWith('revise')){
+  const j=+a.slice(6),r=p.refs[j]
+  const k=prompt('引用键修改后将同步更新正文和图表',r.key)
+  if(k===null)return
+  const title=prompt('完整文献条目',r.title)
+  if(title===null)return
+  try{p=reviseRef(p,j,k.trim(),title.trim())}catch(e){msg(e.message);return}
+ }
+ else if(a.startsWith('restore')){
+  const version=+a.slice(7),seq=changes
+  try{
+   const data=live?await api(null,version):JSON.parse(localStorage.getItem(localKey)).history.find(h=>h.rev===version)
+   if(seq!==changes||!confirm('用版本 '+version+' 替换当前未保存内容？保存后才会写入。'))return
+   p=check(data.p);i=0;msg('已载入版本 '+version+'，尚未保存')
+  }catch(e){msg(e.message);return}
+ }
+ else if(a==='docx'){try{downloadFile('paper.docx',wordFile(check(p)),'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}catch(e){msg(e.message)}return}
+ else if(a==='pdf'){window.print();return}
+ else if(a.startsWith('delref')){if(!confirm('移除文献？正文引用将保留。'))return;p.refs.splice(+a.slice(6),1)}
+ else if(a.startsWith('cite')||a==='table'){const t=$('textarea');t.setRangeText(a==='table'?'\n| 项目 | 结果 |\n|---|---|\n|  |  |\n':'[@'+a.slice(4)+']',t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input',{bubbles:true}));t.focus();return}
+ else if(a==='md'||a==='json'){const l=document.createElement('a');l.download='paper.'+a;l.href=URL.createObjectURL(new Blob([a==='md'?markdown(p):JSON.stringify(p,null,2)],{type:'text/plain;charset=utf-8'}));l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000);return}
+ edit();view()
+}
+async function start(){
+ try{
+ let data
+ if(live)data=await api()
+ else{try{data=JSON.parse(localStorage.getItem(localKey))}catch{}
+ if(!data){p.title='基于 Cordis 微内核插件架构的端到端学术写作系统研究';p.stage=3;p.sections[0].text='本文以学术写作中的引文管理为例，讨论如何在插件架构下组织论文章节、文献条目与核验流程。\n\n研究围绕两个问题展开。不同阶段如何共享同一份稿件？当正文中的引用键发生变化时，系统如何定位对应的文献条目？';msg('示例稿')}}
+ if(data){p=check(data.p);rev=data.rev;versions=data.versions||(data.history||[]).map(h=>h.rev)}
+ ready=true;view()
+ }catch(e){msg(e.message);$('#save').disabled=true}
+}
+window.onhashchange=()=>location.reload()
+start()
+</script></html>

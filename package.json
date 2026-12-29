@@ -1,0 +1,1 @@
+{"name":"dsh-paper-studio","version":"1.5.0","type":"module","main":"index.js","engines":{"node":">=22","dsh":"0.4.0-rc.1"},"dsh":{"bundle":{"patch":"./cordis.patch.yml"}},"scripts":{"test":"node --test test.js"}}
